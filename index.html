@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星際航行者：引力邊疆 | Voyager: Gravity Frontier</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="viewport">
+    <canvas id="spaceCanvas" aria-label="太陽系重力航行主星圖"></canvas>
+
+    <!-- 結構化彈性 HUD 圖層：自動適應任何螢幕寬度，絕不重疊遮擋 -->
+    <div class="hud-layer">
+      <!-- 頂部航太遙測狀態列 -->
+      <header class="top-telemetry">
+      <div class="brand-group">
+        <span class="brand-badge">VOYAGER-X</span>
+        <div>
+          <span class="brand-title">星際航行者：引力邊疆</span>
+          <span class="brand-sub">Deep-Space Gravity Explorer</span>
+        </div>
+      </div>
+
+      <div class="gauges-group">
+        <div class="gauge-item">
+          <div class="gauge-head">
+            <span>推進劑 Fuel</span>
+            <span id="fuelText" class="gauge-val">100%</span>
+          </div>
+          <div class="bar-track"><div id="fuelBar" class="bar-fill bar-fuel" style="width: 100%"></div></div>
+        </div>
+
+        <div class="gauge-item">
+          <div class="gauge-head">
+            <span>防熱護盾 Shield</span>
+            <span id="hullText" class="gauge-val">100%</span>
+          </div>
+          <div class="bar-track"><div id="hullBar" class="bar-fill bar-hull" style="width: 100%"></div></div>
+        </div>
+
+        <div class="readout-pill">
+          <span class="readout-label">航行速度 Velocity</span>
+          <span id="speedReadout" class="readout-value">21.0 km/s</span>
+        </div>
+
+        <div class="readout-pill">
+          <span class="readout-label">主導引力場 Dominant Gravity</span>
+          <span id="soiReadout" class="readout-value">地球 Earth</span>
+        </div>
+
+        <div class="readout-pill">
+          <span class="readout-label">科學點數 Science Data</span>
+          <span id="spReadout" class="readout-value sp-highlight">⚡ 0 SP</span>
+        </div>
+      </div>
+
+      <div class="controls-top-right">
+        <div class="seg-group" role="group" aria-label="時間流速控制">
+          <button type="button" class="seg-btn" data-warp="0" title="暫停並規劃路線">⏸</button>
+          <button type="button" class="seg-btn active" data-warp="1">1x</button>
+          <button type="button" class="seg-btn" data-warp="2.5">2.5x</button>
+          <button type="button" class="seg-btn" data-warp="4.5">4.5x</button>
+        </div>
+
+        <select id="cameraModeSelect" class="hud-select" aria-label="鏡頭追蹤視角">
+          <option value="ship">🚀 視角：追蹤探測船</option>
+          <option value="inner">☀️ 視角：內太陽系全景</option>
+          <option value="system">🌌 視角：全太陽系＆太陽風層頂</option>
+          <option value="comet">☄️ 視角：追蹤外星系彗星</option>
+        </select>
+
+        <button type="button" id="btnSwitchSector" class="hud-btn warp-sector-btn" title="在太陽系與銀河系局部星區之間曲速切換 (快捷鍵 M)">
+          🌌 前往銀河星區 (M)
+        </button>
+
+        <button type="button" id="btnAudio" class="hud-btn active" title="切換太空艙音效">🔊 音效</button>
+        <button type="button" id="btnHelp" class="hud-btn" title="航行操作說明">❓ 操控說明</button>
+      </div>
+      </header>
+
+      <!-- 中段左右資訊與中央動態通報列 -->
+      <div class="hud-middle-row">
+        <!-- 左上角階段任務引導卡 -->
+        <aside class="mission-card" aria-label="當前航太任務">
+          <div class="mission-header">
+            <span id="missionChapter" class="mission-tag">任務 01 / 06</span>
+            <span id="missionReward" class="mission-reward">獎勵 +120 SP</span>
+          </div>
+          <h2 id="missionTitle" class="mission-title">初航地月系：飛向月球軌道掃描</h2>
+          <p id="missionDesc" class="mission-desc"></p>
+          <div id="missionTip" class="mission-tip"></div>
+        </aside>
+
+        <!-- 中央太陽風暴與動態成就橫幅區 -->
+        <div class="hud-center-alerts">
+          <div id="stormBanner" class="storm-banner" hidden></div>
+          <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+        </div>
+
+        <!-- 右側接近星球時的科學掃描與探測投放面板 -->
+        <section id="planetInteractPanel" class="planet-interact-panel" hidden aria-label="行星近距科學互動">
+          <div class="interact-top">
+            <div>
+              <h3 id="interactName" class="interact-name">地球</h3>
+              <span id="interactCategory" class="interact-en">類地岩石行星</span>
+            </div>
+            <span id="interactDist" class="interact-dist-badge">相對速度 4.2 km/s</span>
+          </div>
+
+          <div class="scan-box">
+            <div class="scan-row">
+              <span>📡 軌道高解析掃描 Orbital Scan</span>
+              <strong id="scanPctText">0%</strong>
+            </div>
+            <div class="scan-bar-track">
+              <div id="scanBarFill" class="scan-bar-fill" style="width: 0%"></div>
+            </div>
+            <div id="scanNote" class="scan-status-note">保持在掃描圈內即可自動鎖定解鎖天文圖鑑</div>
+          </div>
+
+          <div>
+            <p class="probe-section-title">🛰️ 實地科學探測投放（請依星球真實構造選擇工具）：</p>
+            <div id="probeButtonsContainer" class="probe-buttons"></div>
+            <div id="probeFeedback" class="probe-feedback" hidden></div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="btnPortalToSolar" class="primary-btn" hidden>☀️ 曲速進入太陽系行星圖</button>
+            <button type="button" id="btnOpenBodyCodex" class="hud-btn" style="margin-left: auto;">📖 查看動態圖鑑＆NASA影片</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 底部操控快捷列與全太陽系雷達 -->
+      <div class="hud-bottom-row">
+        <div class="bottom-dock">
+          <div class="controls-hint-bar">
+            <span><span class="kbd">滑鼠左鍵拖曳</span> 慢動作規劃噴射＆看預測彎曲軌道</span>
+            <span><span class="kbd">W A S D</span> / <span class="kbd">方向鍵</span> 即時微調點火</span>
+            <span><span class="kbd">空白鍵</span> 逆向減速入軌</span>
+            <span><span class="kbd">滾輪</span> 縮放星圖</span>
+          </div>
+
+          <div class="dock-row">
+            <button type="button" id="btnToggleGrid" class="hud-btn active">🌐 引力井網格 (G)</button>
+            <button type="button" id="btnToggleTraj" class="hud-btn active">〰️ 預測軌道線 (T)</button>
+            <button type="button" id="btnRetroBurn" class="hud-btn retro-btn">🛑 逆向減速煞車 (Space/R)</button>
+            <button type="button" id="btnCodex" class="hud-btn">📖 動態圖鑑＆影片 <span id="codexCountBadge">(1/18)</span></button>
+            <button type="button" id="btnUpgrades" class="hud-btn">🔧 探測船升級 (U)</button>
+            <button type="button" id="btnCheckpoint" class="hud-btn" title="回到最近檢查點或地球補給軌道">🔄 回檢查點補給</button>
+          </div>
+        </div>
+
+        <div class="radar-widget">
+          <div class="radar-frame" title="全太陽系深空雷達（綠點＝探測船，青點＝外星系彗星）">
+            <canvas id="minimapCanvas"></canvas>
+          </div>
+          <div class="zoom-bar">
+            <button type="button" id="btnZoomOut" class="hud-btn" aria-label="縮小星圖">－</button>
+            <span id="zoomLabel" class="zoom-label">95%</span>
+            <button type="button" id="btnZoomIn" class="hud-btn" aria-label="放大星圖">＋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 撞擊或沒油時的友善重試介面 -->
+    <div id="recoveryOverlay" class="recovery-overlay" hidden>
+      <div class="recovery-card">
+        <h2 id="recoveryTitle">⚠️ 探測船訊號中斷</h2>
+        <p id="recoveryDesc"></p>
+        <div class="recovery-actions">
+          <button type="button" id="btnRespawnCheckpoint" class="primary-btn">🔄 從最近檢查點重新入軌</button>
+          <button type="button" id="btnRespawnEarth" class="hud-btn">🌍 返回地球母港重發</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 原生 Modal Dialog 1：天文圖鑑 Codex -->
+  <dialog id="codexDialog" closedby="any" aria-labelledby="codexDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="codexDialogTitle">📖 太陽系與星際訪客天文圖鑑 (Astronomical Codex)</h1>
+        <form method="dialog">
+          <button type="submit" class="hud-btn" autofocus>✕ 關閉 (Esc)</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <div class="codex-layout">
+          <nav id="codexNavList" class="codex-list" aria-label="天體列表"></nav>
+          <article id="codexDetailPane"></article>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 原生 Modal Dialog 2：探測船升級艙 Upgrades -->
+  <dialog id="upgradesDialog" closedby="any" aria-labelledby="upgradesDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="upgradesDialogTitle">🔧 深空探測船工程升級艙 (<span id="dialogSpLabel">0 SP</span>)</h1>
+        <form method="dialog">
+          <button type="submit" class="hud-btn" autofocus>✕ 關閉 (Esc)</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <p style="margin: 0 0 14px; font-size: 13px; color: #94a3b8;">
+          透過掃描星球與投放正確的科學探測器賺取「科學點數（SP）」，強化你的航海家號以遠征木星、土星、冥王星並攔截外星系彗星！
+        </p>
+        <div id="upgradesGrid" class="upgrade-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 原生 Modal Dialog 3：任務簡報與航太操控說明 -->
+  <dialog id="briefingDialog" closedby="any" aria-labelledby="briefingDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="briefingDialogTitle">🛰️ 航海家號任務簡報：真實太空引力航行指南</h1>
+        <form method="dialog">
+          <button type="submit" class="primary-btn" autofocus>🚀 進入太陽系開始探險</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #e2e8f0;">
+          歡迎登上 <strong>VOYAGER-X 深空探測船</strong>！在真實宇宙裡沒有空氣阻力，引擎點火後關掉油門，太空船就會沿著引力彎曲的軌道一直滑行。學會和「重力」當朋友，就能用最少的燃料飛遍整個太陽系！
+        </p>
+        <div class="briefing-grid">
+          <div class="briefing-item">
+            <h3>1. 慢動作拉噴射向量（滑鼠拖曳）</h3>
+            <p>在星圖上<strong>按住滑鼠左鍵拖曳</strong>，時間會自動進入慢動作！你可以直接看到未來被太陽與行星拉彎的<strong>預測軌道線</strong>，瞄準好再放開點火（按右鍵可取消）。</p>
+          </div>
+          <div class="briefing-item">
+            <h3>2. 即時微調與逆向煞車（WASD＋空白鍵）</h3>
+            <p>平時可用 <strong>WASD 或方向鍵</strong>微調方向；飛近目標星球時，按住<strong>【空白鍵】逆向減速</strong>，就能順利減速滑入行星掃描圈而不會飛過頭！</p>
+          </div>
+          <div class="briefing-item">
+            <h3>3. 行星重力彈弓（Gravity Assist）</h3>
+            <p>像木星、土星擁有超強引力（打開 <strong>G 引力井網格</strong>就能看見）！從大行星公轉方向的後方擦身掠過，預測線會變成金色，能<strong>不花一滴油免費獲得超強加速</strong>！</p>
+          </div>
+          <div class="briefing-item">
+            <h3>4. 衝破太陽風層頂 ➔ 銀河星區與黑洞</h3>
+            <p>飛越冥王星外側的<strong>太陽風層頂</strong>（或按上方 <strong>🌌 前往銀河星區</strong>）即可進入銀河系！挑戰<strong>蓋亞 BH1 黑洞</strong>重力彈弓、登陸比鄰星 b，並在圖鑑觀看 <strong>NASA 真實太空影片、內部剖面與重力落體實驗</strong>！</p>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <form method="dialog">
+            <button type="submit" class="primary-btn">🚀 啟動推進器出發！</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

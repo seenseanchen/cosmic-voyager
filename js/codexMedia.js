@@ -1,0 +1,176 @@
+// 各天體專屬 NASA 官方真實影片連結、內部核心剖面結構層 (Cutaway Layers) 與精確表面重力倍數 (g)
+
+export const CODEX_ENRICHMENT = {
+  sun: {
+    gravityG: 27.9,
+    videoCaption: 'NASA 太陽動力學天文台 (SDO) 4K 實拍：太陽表面磁場扭曲噴發出比地球大數十倍的壯觀太陽閃焰與日珥電漿雨！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20160426_SDO_m12224_SolarFlare_4K/GSFC_20160426_SDO_m12224_SolarFlare_4K~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20160426_SDO_m12224_SolarFlare_4K/GSFC_20160426_SDO_m12224_SolarFlare_4K~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#ea580c', label: '光球層與沸騰對流區 (Convective Zone 5,500°C)' },
+      { ratio: 0.72, color: '#f59e0b', label: '高密度輻射傳遞區 (Radiative Zone)' },
+      { ratio: 0.30, color: '#fef9c3', label: '核融合核心 (Core 1,500萬°C・氫融合成氦)' },
+    ],
+  },
+  mercury: {
+    gravityG: 0.38,
+    videoCaption: 'NASA 信使號 (MESSENGER) 水星探測任務科學紀錄：揭開離太陽最近行星的巨大鐵核心與隕石坑秘密。',
+    mp4: 'https://images-assets.nasa.gov/video/ksc_072304_msgrinstruments/ksc_072304_msgrinstruments~mobile.mp4',
+    poster: 'https://images-assets.nasa.gov/video/ksc_072304_msgrinstruments/ksc_072304_msgrinstruments~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#a8a29e', label: '薄矽酸鹽岩石地殼 (Thin Rocky Crust)' },
+      { ratio: 0.88, color: '#78716c', label: '岩石地函 (Silicate Mantle)' },
+      { ratio: 0.78, color: '#cbd5e1', label: '超巨大液態與固態鐵核心（佔半徑近 80%！）' },
+    ],
+  },
+  venus: {
+    gravityG: 0.90,
+    videoCaption: 'NASA 噴射推進實驗室 (JPL) 天文觀測指南：夜空中最耀眼的金星與濃密大氣觀測解析。',
+    mp4: 'https://images-assets.nasa.gov/video/JPL-20230501-WHATSUf-0001-Whats_Up_May_2023cc/JPL-20230501-WHATSUf-0001-Whats_Up_May_2023cc~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/JPL-20230501-WHATSUf-0001-Whats_Up_May_2023cc/JPL-20230501-WHATSUf-0001-Whats_Up_May_2023cc~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#fde68a', label: '濃密二氧化碳與硫酸雲層 (92倍大氣壓)' },
+      { ratio: 0.88, color: '#b45309', label: '玄武岩火山地殼 (Volcanic Crust 465°C)' },
+      { ratio: 0.78, color: '#ea580c', label: '炙熱岩石地函 (Rocky Mantle)' },
+      { ratio: 0.44, color: '#fcd34d', label: '鐵鎳金屬核心 (Iron-Nickel Core)' },
+    ],
+  },
+  earth: {
+    gravityG: 1.00,
+    videoCaption: '國際太空站 (ISS) 太空人從 400 公里高空軌道實拍地球：湛藍海洋、閃電風暴、極光與薄如蟬翼的大氣保護層！',
+    mp4: 'https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#2563eb', label: '地殼與液態海洋＋大氣層 (Crust & Oceans)' },
+      { ratio: 0.86, color: '#d97706', label: '高溫矽酸鹽地函 (Mantle)' },
+      { ratio: 0.48, color: '#f59e0b', label: '液態鐵鎳外核（對流產生地球保護磁場！）' },
+      { ratio: 0.22, color: '#fef9c3', label: '固態鐵鎳內核 (Solid Inner Core 5,400°C)' },
+    ],
+  },
+  moon: {
+    gravityG: 0.165,
+    videoCaption: 'NASA 月球勘測軌道飛行器 (LRO) 高解析立體地形巡禮：近距離飛越月球古老環形山與靜海平原。',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20080611_LRO_m10257_Return_short/GSFC_20080611_LRO_m10257_Return_short~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20080611_LRO_m10257_Return_short/GSFC_20080611_LRO_m10257_Return_short~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#cbd5e1', label: '斜長岩月殼與隕石坑月壤 (Lunar Crust)' },
+      { ratio: 0.84, color: '#64748b', label: '冷卻堅硬岩石月函 (Rigid Lithosphere)' },
+      { ratio: 0.24, color: '#ef4444', label: '小型鐵質核心 (Small Iron Core)' },
+    ],
+  },
+  mars: {
+    gravityG: 0.38,
+    videoCaption: 'NASA 毅力號 (Perseverance) 與好奇號火星探測車實地回傳影像：真實的火星紅色荒漠與古老河床岩石！',
+    mp4: 'https://images-assets.nasa.gov/video/JPL-20210520-M2020f-0001-Mars%20Report%20May%2020/JPL-20210520-M2020f-0001-Mars%20Report%20May%2020~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/JPL-20210520-M2020f-0001-Mars%20Report%20May%2020/JPL-20210520-M2020f-0001-Mars%20Report%20May%2020~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#c2410c', label: '氧化鐵紅土岩殼與極地冰冠 (Rust-Red Crust)' },
+      { ratio: 0.86, color: '#9a3412', label: '矽酸鹽岩石地函 (Silicate Mantle)' },
+      { ratio: 0.46, color: '#fb923c', label: '液態鐵鎳硫核心（已失去全球強磁場）' },
+    ],
+  },
+  jupiter: {
+    gravityG: 2.53,
+    videoCaption: 'NASA 朱諾號 (Juno) 深入木星與伽利略衛星系統實況：近距離揭開狂暴氣旋雲帶與大紅斑的真面目！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20230307_NSL_Juno_Ep54/GSFC_20230307_NSL_Juno_Ep54~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20230307_NSL_Juno_Ep54/GSFC_20230307_NSL_Juno_Ep54~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#d97706', label: '氨晶雲帶與大紅斑風暴層 (Cloud Tops)' },
+      { ratio: 0.85, color: '#f59e0b', label: '液態分子氫海（沒有任何固體陸地！）' },
+      { ratio: 0.62, color: '#38bdf8', label: '高壓「液態金屬氫」層（導電產生太陽系最強行星磁場）' },
+      { ratio: 0.18, color: '#e2e8f0', label: '高溫高壓岩石與重元素核心' },
+    ],
+  },
+  saturn: {
+    gravityG: 1.06,
+    videoCaption: 'NASA 卡西尼號 (Cassini) 紅外線與可見光實拍土星：壯麗的冰晶光環結構與極地風暴雲層。',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20170912_Cassini_m12709_CIRS_Long/GSFC_20170912_Cassini_m12709_CIRS_Long~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20170912_Cassini_m12709_CIRS_Long/GSFC_20170912_Cassini_m12709_CIRS_Long~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#e6c98a', label: '淡金色氫氦大氣層（平均密度比水還輕！）' },
+      { ratio: 0.78, color: '#d97706', label: '液態氫與氦雨沉降層' },
+      { ratio: 0.48, color: '#60a5fa', label: '高壓液態金屬氫層' },
+      { ratio: 0.22, color: '#cbd5e1', label: '岩石與水冰重核心' },
+    ],
+  },
+  uranus: {
+    gravityG: 0.89,
+    videoCaption: 'NASA 行星科學解密：航海家 2 號唯一一次造訪橫躺自轉的冰巨星「天王星」與未來探測計畫。',
+    mp4: 'https://images-assets.nasa.gov/video/Have%20We%20Been%20to%20Uranus/Have%20We%20Been%20to%20Uranus~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/Have%20We%20Been%20to%20Uranus/Have%20We%20Been%20to%20Uranus~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#7dd3fc', label: '氫、氦與甲烷青藍大氣層 (-224°C)' },
+      { ratio: 0.78, color: '#0284c7', label: '高壓水、氨、甲烷「熱冰流體地函」（深處下鑽石雨！）' },
+      { ratio: 0.24, color: '#94a3b8', label: '矽酸鹽岩石與鐵鎳核心' },
+    ],
+  },
+  neptune: {
+    gravityG: 1.14,
+    videoCaption: 'NASA 科學觀測特輯《凝視海王星》：探索太陽系最遙遠的超音速深藍風暴巨星與冰衛星海衛一。',
+    mp4: 'https://images-assets.nasa.gov/video/302_EyeOnNeptune/302_EyeOnNeptune~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/302_EyeOnNeptune/302_EyeOnNeptune~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#3b82f6', label: '深藍甲烷雲層（時速 2,100 km 超音速狂風）' },
+      { ratio: 0.78, color: '#1d4ed8', label: '高壓離子水與氨冰質流體地函（鑽石結晶層）' },
+      { ratio: 0.26, color: '#cbd5e1', label: '岩石與金屬核心' },
+    ],
+  },
+  pluto: {
+    gravityG: 0.063,
+    videoCaption: 'NASA 新視野號 (New Horizons) 飛掠冥王星任務團隊紀錄：飛行 9 年半終於拍下冥王星清晰的心形氮冰原！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20150713_Dennis_Reuter_m11950_Horizons/GSFC_20150713_Dennis_Reuter_m11950_Horizons~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20150713_Dennis_Reuter_m11950_Horizons/GSFC_20150713_Dennis_Reuter_m11950_Horizons~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#f5ebe0', label: '固態氮冰平原與堅硬水冰山脈 (-229°C)' },
+      { ratio: 0.85, color: '#38bdf8', label: '水冰地函（底部可能藏有地下液態水海洋！）' },
+      { ratio: 0.65, color: '#78716c', label: '大型古老矽酸鹽岩石核心' },
+    ],
+  },
+  comet_3i: {
+    gravityG: 0.0005,
+    videoCaption: 'NASA 戈達德太空中心觀測動畫：太陽風如何吹拂彗星受熱昇華的氣體，形成永遠背向太陽的離子尾！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20181102_Comet_m12900_Tails/GSFC_20181102_Comet_m12900_Tails~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20181102_Comet_m12900_Tails/GSFC_20181102_Comet_m12900_Tails~thumb.jpg',
+    cutawayLayers: [
+      { ratio: 1.0, color: '#67e8f9', label: '受陽光加熱昇華噴發的發光彗髮 (Glowing Coma)' },
+      { ratio: 0.62, color: '#475569', label: '黑色碳質有機塵埃外殼' },
+      { ratio: 0.45, color: '#bae6fd', label: '遠古外星系原始水冰與乾冰核心（髒雪球）' },
+    ],
+  },
+  solar_beacon: {
+    gravityG: 1.0,
+    videoCaption: 'NASA 國際太空站致敬航海家 1 號特別影片：人類第一艘衝破太陽風層頂、進入銀河星際空間的傳奇探測船！',
+    mp4: 'https://images-assets.nasa.gov/video/jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119/jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119/jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119~thumb.jpg',
+  },
+  black_hole: {
+    gravityG: 1600000,
+    videoCaption: 'NASA 戈達德超級電腦天體物理模擬：雙黑洞旋轉吸積盤與愛因斯坦「重力透鏡」彎曲光線的震撼真實物理視覺！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20181002_SMBH_m13043_Simulation/GSFC_20181002_SMBH_m13043_Simulation~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20181002_SMBH_m13043_Simulation/GSFC_20181002_SMBH_m13043_Simulation~thumb.jpg',
+  },
+  alpha_centauri: {
+    gravityG: 1.17,
+    videoCaption: 'NASA 哈伯太空望遠鏡發現適居帶含水蒸氣系外行星報導：人類如何在鄰近恆星周圍尋找「第二顆地球」！',
+    mp4: 'https://images-assets.nasa.gov/video/NHQ_2019_0913_An%20Exoplanet%20Discovery%20from%20Hubble%20on%20This%20Week%20%40NASA%20%E2%80%93%20September%2013%2C%202019/NHQ_2019_0913_An%20Exoplanet%20Discovery%20from%20Hubble%20on%20This%20Week%20%40NASA%20%E2%80%93%20September%2013%2C%202019~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/NHQ_2019_0913_An%20Exoplanet%20Discovery%20from%20Hubble%20on%20This%20Week%20%40NASA%20%E2%80%93%20September%2013%2C%202019/NHQ_2019_0913_An%20Exoplanet%20Discovery%20from%20Hubble%20on%20This%20Week%20%40NASA%20%E2%80%93%20September%2013%2C%202019~thumb.jpg',
+  },
+  sirius: {
+    gravityG: 350000,
+    videoCaption: 'NASA 恆星演化科學解密：像太陽與天狼星伴星這樣的恆星燃燒殆盡後，如何坍縮成超高密度的「白矮星」！',
+    mp4: 'https://images-assets.nasa.gov/video/Will%20the%20Sun%20Ever%20Burn%20Out/Will%20the%20Sun%20Ever%20Burn%20Out~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/Will%20the%20Sun%20Ever%20Burn%20Out/Will%20the%20Sun%20Ever%20Burn%20Out~thumb.jpg',
+  },
+  orion_nebula: {
+    gravityG: 0.0001,
+    videoCaption: '韋伯太空望遠鏡 (JWST) 最新紅外線深空影像：穿透星際塵埃看清「恆星工廠」創生之柱裡正在誕生的新生恆星！',
+    mp4: 'https://images-assets.nasa.gov/video/The%20Webb%20Space%20Telescope%E2%80%99s%20New%20Look%20at%20a%20%E2%80%9CStar%20Factory%E2%80%9D%20on%20This%20Week%20%40NASA%20%E2%80%93%20October%2021%2C%202022/The%20Webb%20Space%20Telescope%E2%80%99s%20New%20Look%20at%20a%20%E2%80%9CStar%20Factory%E2%80%9D%20on%20This%20Week%20%40NASA%20%E2%80%93%20October%2021%2C%202022~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/The%20Webb%20Space%20Telescope%E2%80%99s%20New%20Look%20at%20a%20%E2%80%9CStar%20Factory%E2%80%9D%20on%20This%20Week%20%40NASA%20%E2%80%93%20October%2021%2C%202022/The%20Webb%20Space%20Telescope%E2%80%99s%20New%20Look%20at%20a%20%E2%80%9CStar%20Factory%E2%80%9D%20on%20This%20Week%20%40NASA%20%E2%80%93%20October%2021%2C%202022~thumb.jpg',
+  },
+  pulsar: {
+    gravityG: 1000000,
+    videoCaption: '哈伯太空望遠鏡深空超新星殘骸星雲實拍：恆星爆炸後留下的壯麗波紋與中心高速旋轉的中子星能量場！',
+    mp4: 'https://images-assets.nasa.gov/video/GSFC_20190424_HST_m13189_Hubble29/GSFC_20190424_HST_m13189_Hubble29~medium.mp4',
+    poster: 'https://images-assets.nasa.gov/video/GSFC_20190424_HST_m13189_Hubble29/GSFC_20190424_HST_m13189_Hubble29~thumb.jpg',
+  },
+};
